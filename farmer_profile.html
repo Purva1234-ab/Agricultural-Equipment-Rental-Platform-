@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farmer Profile - AgriRent</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f3f8f3;
+    }
+    .sidebar {
+      height: 100vh;
+      background: linear-gradient(180deg, #2d6a4f, #40916c);
+      color: white;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin: 4px 10px;
+    }
+    .sidebar a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .header {
+      background-color: white;
+      padding: 15px 25px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #2d6a4f;
+    }
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.05);
+    }
+    .profile-label {
+      font-weight: bold;
+      color: #2d6a4f;
+    }
+    .profile-value {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar">
+        <h4 class="text-center mb-4">🌾 AgriRent</h4>
+        <a href="farmer-dashboard.html">Dashboard</a>
+        <a href="farmer-profile.html" class="active">My Profile</a>
+        <a href="search-equipment.html">Search Equipment</a>
+        <a href="farmer-bookings.html">My Bookings</a>
+        <a href="#">Help & Support</a>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10">
+        <!-- Header -->
+        <div class="header">
+          <div class="logo">My Profile</div>
+          <div>
+            <img src="https://via.placeholder.com/40" class="rounded-circle" alt="Profile Picture">
+            <button class="btn btn-sm btn-outline-success ms-2">Logout</button>
+          </div>
+        </div>
+
+        <!-- Profile Info -->
+        <div class="container mt-4">
+          <div class="profile-card">
+            <div class="mb-3">
+              <span class="profile-label">Full Name:</span>
+              <span class="profile-value" id="farmerName"></span>
+            </div>
+            <div class="mb-3">
+              <span class="profile-label">Email:</span>
+              <span class="profile-value" id="farmerEmail"></span>
+            </div>
+            <div class="mb-3">
+              <span class="profile-label">Phone:</span>
+              <span class="profile-value" id="farmerPhone"></span>
+            </div>
+            <div class="mb-3">
+              <span class="profile-label">Address:</span>
+              <span class="profile-value" id="farmerAddress"></span>
+            </div>
+            <div class="mb-3">
+              <span class="profile-label">Registered Date:</span>
+              <span class="profile-value" id="farmerRegDate"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script for backend data filling -->
+  <script>
+    // Example: Data will be fetched from backend API
+    // fetch('/api/farmer-profile').then(res => res.json()).then(data => {
+    //   document.getElementById('farmerName').textContent = data.name;
+    //   document.getElementById('farmerEmail').textContent = data.email;
+    //   document.getElementById('farmerPhone').textContent = data.phone;
+    //   document.getElementById('farmerAddress').textContent = data.address;
+    //   document.getElementById('farmerRegDate').textContent = data.registeredDate;
+    // });
+  </script>
+</body>
+</html>

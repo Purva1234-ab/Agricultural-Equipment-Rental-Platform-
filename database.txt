@@ -1,0 +1,64 @@
+-- Use or create the database
+CREATE DATABASE IF NOT EXISTS agri_rent;
+USE agri_rent;
+
+-- Users table
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    role ENUM('farmer','provider') NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+USE agri_rent;
+
+-- Drop child table first
+DROP TABLE IF EXISTS bookings;
+
+-- Now drop the parent
+DROP TABLE IF EXISTS equipment;
+
+-- Recreate equipment with the updated structure
+CREATE TABLE IF NOT EXISTS equipment (
+    equipment_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    provider_id INT NOT NULL,
+    available TINYINT(1) DEFAULT 1,
+    image VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (provider_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- Recreate bookings table
+CREATE TABLE IF NOT EXISTS bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    equipment_id INT NOT NULL,
+    farmer_id INT NOT NULL,
+    provider_id INT NOT NULL,
+    booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('pending','approved','rejected') DEFAULT 'pending',
+    FOREIGN KEY (equipment_id) REFERENCES equipment(equipment_id) ON DELETE CASCADE,
+    FOREIGN KEY (farmer_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (provider_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- for report table--
+CREATE TABLE `disputes` (
+  `dispute_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `booking_id` INT NOT NULL,
+  `farmer_id` INT NOT NULL,
+  `report_text` TEXT NOT NULL,
+  `report_date` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `status` VARCHAR(50) DEFAULT 'open'
+);
+
+
